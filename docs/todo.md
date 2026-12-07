@@ -17,6 +17,8 @@ then one decision at a time, then build, test, plant bugs, live run.
 - [ ] logger follow-up: find_log_calls.py lists log calls inside Python docstring examples (listed, never flagged).
 - [x] visibility-handling: SEO, AEO, accessibility and anything that makes the product visible on the web; used only when needed.
 - [ ] visibility-handling follow-up: try the submit flow (Search Console, Bing, IndexNow) on a real live site; not run yet.
+- [x] ui-design: design screens and components (brief, direction, tokens, states, critique) and build them into the project's framework; works alone or through peep's MCP server.
+- [ ] ui-design follow-up: a live run end to end on a real project (brief to built page), and a check that reads peep's export against the built components.
 - [ ] SHIP-IT: final commits, push, PR, deploy, and a rollback plan. Command `/software-engineering:SHIP-IT`, title "SHIP-IT" (no "!", it is not allowed in skill names).
 - [ ] When building SHIP-IT: add staging to it (deploy to staging, check, then production), and make kickoff ask about staging (is there one, where, how to deploy).
 

@@ -10,7 +10,7 @@ Open-source agent skills, shipped as one Claude Code plugin named
   `scripts/` (tested Python), `references/` (detail, each with an
   `Updated:` date), `assets/` (templates, browser JS).
 - Skills: kickoff, feature-test, full-test, debug, logger, security,
-  visibility-handling. Next: SHIP-IT.
+  visibility-handling, ui-design. Next: SHIP-IT.
 - `tests/`: unittest for every script; `*_app.py` are shared local test
   servers.
 - `docs/todo.md`: roadmap and small todos. `docs/*-research.md`: research
