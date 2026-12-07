@@ -30,6 +30,7 @@ folders directly.
 | `debug` | Build | Ready | Reproduces a bug first, shrinks it, tests one hypothesis at a time, bisects regressions in a throwaway copy, fixes the cause not the symptom, and leaves a test that fails without the fix. |
 | `logger` | Build | Ready | Adds logs, metrics and traces only where they help, in the project's own style: errors, security events, one summary event per request. Tests each key log and proves fake secrets never reach the logs. |
 | `security` | Pre-PR | Ready | Attacks your own running app on this machine with throwaway test accounts and keeps only holes a request proves: headers, exposed files, secrets, dependencies, access between users, login, injection. Asks before touching a deployed app, then stays read-only. |
+| `ui-design` | Build | Ready | Designs screens and components that look made by a careful designer: brief, one visual direction (or one read from a reference site or screenshot), tokens with contrast checked in light and dark, every component state, a picture-based critique, then the build into Svelte, React, Vue or plain HTML. Works alone or through the peep design tool's MCP server. |
 | `visibility-handling` | Pre-launch | Ready | Checks what search and AI crawlers see on each changed public page, robots.txt, sitemaps and soft 404s, then WCAG 2.2 AA with axe-core and a keyboard pass. After a yes, submits the live site to Google Search Console, Bing and IndexNow. |
 | `SHIP-IT` | Release | Planned | Handles final commits, push, pull request, deployment, and a rollback plan. |
 
@@ -65,12 +66,12 @@ claude --plugin-dir path/to/engineering-skills
 
 Invoke skills with `/software-engineering:kickoff`, `/software-engineering:debug`,
 `/software-engineering:logger`, `/software-engineering:security`,
-`/software-engineering:visibility-handling`,
+`/software-engineering:visibility-handling`, `/software-engineering:ui-design`,
 `/software-engineering:feature-test`, or `/software-engineering:full-test`. The agent can
 also trigger `debug`, `logger`, `security`, `visibility-handling`,
-`feature-test` and `full-test` on its own when a bug shows up, a change
-adds a handler or job, a risky change or launch is coming, public pages
-or a web UI change, a change is finished, or a PR is being prepared.
+`ui-design`, `feature-test` and `full-test` on its own when a bug shows
+up, a change adds a handler or job, a risky change or launch is coming,
+public pages or a web UI change, a screen or component is asked for, a change is finished, or a PR is being prepared.
 
 ### Codex
 
@@ -179,6 +180,7 @@ skills/
   logger/         SKILL.md, scripts/, references/, assets/
   security/       SKILL.md, scripts/, references/
   visibility-handling/  SKILL.md, scripts/, references/, assets/
+  ui-design/      SKILL.md, scripts/, references/
   feature-test/   SKILL.md, scripts/, references/
   full-test/      SKILL.md, scripts/, references/
 tests/            unit tests for the scripts
