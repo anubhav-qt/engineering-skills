@@ -12,6 +12,8 @@ from ship_it_app import commit, git, load, make_branch, make_repo, run_main, wri
 
 git_state = load("git_state")
 
+# Made up, and in pieces, so secret scanners do not take them for real.
+FAKE_WORD = "hunter2" * 2
 FAKE_GITHUB_TOKEN = "ghp_" + "a1B2c3D4e5F6g7H8i9J0k1L2m3N4o5P6q7R8"
 
 
@@ -103,10 +105,14 @@ class SecretLineTest(unittest.TestCase):
     def test_placeholder_is_not_a_secret(self):
         self.assertEqual(git_state.line_secrets('api_key = "your-key-here"'), [])
         self.assertEqual(git_state.line_secrets('password = "${DB_PASSWORD}"'), [])
+        self.assertEqual(git_state.line_secrets('password = "{db_password}"'), [])
+
+    def test_braces_inside_a_value_do_not_hide_it(self):
+        self.assertEqual(len(git_state.line_secrets(f'password = "{FAKE_WORD}{{x}}"')), 1)
 
     def test_keyword_value_is_found(self):
-        found = git_state.line_secrets('db_password = "hunter2hunter2"')
-        self.assertEqual(found, [("value for db_password", "hunt...")])
+        found = git_state.line_secrets(f'db_password = "{FAKE_WORD}"')
+        self.assertEqual(found, [("value for db_password", FAKE_WORD[:4] + "...")])
 
 
 class BranchCheckTest(unittest.TestCase):
@@ -221,10 +227,10 @@ class BranchCheckTest(unittest.TestCase):
 
     def test_debug_marker_fails(self):
         make_branch(self.repo)
-        commit(self.repo, "cart.py", "print(total)  # DEBUG-TEMP\n", "feat: add cart")
+        commit(self.repo, "cart.py", f"print(total)  # {git_state.DEBUG_MARKER}\n", "feat: add cart")
         code, output = self.run_script()
         self.assertEqual(code, 1)
-        self.assertIn("cart.py:1: DEBUG-TEMP print left in", output)
+        self.assertIn(f"cart.py:1: {git_state.DEBUG_MARKER} print left in", output)
 
     def test_committed_env_file_fails(self):
         make_branch(self.repo)

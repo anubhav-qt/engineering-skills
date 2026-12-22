@@ -14,7 +14,8 @@ Open the pull request, review it, keep it healthy. The human merges.
 
 1. **Commit.** On the base branch, make a branch first
    (`git switch -c <type>/<short-name>`). Run this until no line says
-   FAIL, or each FAIL left is a fake value you opened and checked:
+   FAIL. A fake secret in a test counts too: build it from pieces, or the
+   repo's own scanner stops the pull request:
 
    ```bash
    python3 "${CLAUDE_SKILL_DIR}/scripts/git_state.py" --repo <project>
