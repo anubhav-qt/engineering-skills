@@ -1,6 +1,6 @@
 # Todo
 
-Skills for the `engineering` plugin, in build order. Names are final only
+Skills for the `software-engineering` plugin, in build order. Names are final only
 once a skill is done. Each skill: web research first, then a proposal,
 then one decision at a time, then build, test, plant bugs, live run.
 
@@ -19,8 +19,12 @@ then one decision at a time, then build, test, plant bugs, live run.
 - [ ] visibility-handling follow-up: try the submit flow (Search Console, Bing, IndexNow) on a real live site; not run yet.
 - [x] ui-design: design screens and components (brief, direction, tokens, states, critique) and build them into the project's framework; works alone or through peep's MCP server.
 - [ ] ui-design follow-up: a live run end to end on a real project (brief to built page), and a check that reads peep's export against the built components.
-- [ ] SHIP-IT: final commits, push, PR, deploy, and a rollback plan. Command `/software-engineering:SHIP-IT`, title "SHIP-IT" (no "!", it is not allowed in skill names).
-- [ ] When building SHIP-IT: add staging to it (deploy to staging, check, then production), and make kickoff ask about staging (is there one, where, how to deploy).
+- [ ] ui-design follow-up: corner-shape has no Firefox support yet (checked 2026-12-22); drop the round fallback when it does.
+- [x] SHIP-IT: works like Claude's /ship. Commit, push and open the PR, review it, then watch it and push fixes. The human merges. The deploy parts were taken out on 2026-12-22.
+- [ ] SHIP-IT follow-up: a full run on a real PR with a failing check and a review comment.
+- [x] evals: a golden set for AI features, with a cost cap, a judge check and a merge gate.
+- [ ] evals follow-up: a run with a real model and a real judge (costs money), and the CI template on a real repo.
+- [x] Review steps from Claude's /code-review in feature-test and full-test (find, prove, rank, act).
 
 ## Launch
 

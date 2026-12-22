@@ -1,11 +1,11 @@
 {
   "name": "software-engineering",
   "description": "Engineering habits as agent skills: plan first, one decision at a time, simple code, proven tests.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "anubhav-qt"
   },
   "repository": "https://github.com/anubhav-qt/engineering-skills",
   "license": "MIT",
-  "keywords": ["planning", "testing", "mutation-testing", "agents-md", "engineering", "ui-design"]
+  "keywords": ["planning", "testing", "mutation-testing", "agents-md", "engineering", "ui-design", "evals", "pull-requests"]
 }
