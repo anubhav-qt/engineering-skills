@@ -18,6 +18,8 @@ apply (marked "local only" otherwise).
 
   Repeat for reset, sign-up and one-time codes. No limit on a one-time
   code endpoint is usually high: 6 digits fall to a few thousand tries.
+  Report a missing limit, never add one on your own: a limit locks out
+  real people too, so the human picks the number and what happens at it.
 - Reset tokens: single use, expire, tied to one account, not in the
   URL of a page that loads third-party scripts. Use one twice; use A's
   token with B's email.

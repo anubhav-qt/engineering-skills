@@ -33,6 +33,28 @@ log once when it ends (a "wide event" or "canonical log line"):
 
 Health checks and load balancer pings get no event, or a sampled one.
 
+## Calls to an AI model
+
+One event per call, or fields on the summary event: the model, tokens in
+and out, cost, duration, why it stopped, tries, and the prompt's version.
+Without these, nobody can say why the bill or the answers changed.
+
+Never log the prompt or the answer by default: they carry user data. When
+the human wants them for finding bad answers, ask first, then keep a
+small redacted sample that is deleted after a set time.
+
+## Errors that hide
+
+While reading the changed code, look for failures nobody would hear about:
+
+- an empty catch, or one that only prints;
+- a catch around so much code that any mistake lands in it;
+- a fallback value that looks like real data (`[]`, `0`, `""`);
+- a promise nobody waits for, a background job with no failure event;
+- a retry loop that gives up quietly.
+
+Each one needs a log where it is handled, or the error passed on.
+
 ## Slow paths
 
 Log a warning when an outside call or a known heavy step passes a

@@ -108,8 +108,7 @@ as `<skill dir>`: use this same path there.
 13. Clean up: the temp folder and any server you started.
 
 14. Report to the human, within the reply length the project asks for:
-    - each confirmed finding: level, what it costs, the command or page
-      that shows it;
+    - each confirmed finding: level, the page, and what it costs;
     - what you fixed, and the decisions left for the human, one at a time;
     - the human's list: screen reader pass, items needing content or
       brand choices;

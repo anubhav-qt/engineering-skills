@@ -33,7 +33,14 @@ end.
   model may have in its context or retrieval index.
 - Cost: no limit on prompt size, conversation length or calls per user
   lets anyone run up the bill. Check limits exist; do not burn money to
-  prove it.
+  prove it. Bring a missing limit to the human with your pick: quotas are
+  a product choice, never a quiet fix.
+
+## Keep it from coming back
+
+A confirmed injection or leak becomes a case in the project's golden set,
+if it has one: the attack as input, a grader that fails when the canary or
+the wrong tool call shows up.
 
 ## What is not a finding
 

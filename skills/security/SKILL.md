@@ -70,8 +70,9 @@ next to a control request that shows the difference.
    - small and local (a header, a cookie flag, a missing check on one
      route, a served file): fix it, then rerun the same proof command and
      watch it fail;
-   - login logic, the data model, the design, or many files: explain the
-     hole and the fix, and ask the human first.
+   - login logic, the data model, the design, many files, or anything a
+     real user would run into (a rate limit, a quota, a shorter session,
+     a CAPTCHA): explain the hole and the fix, and ask the human first.
    For each critical or high finding, also add a test to the project
    that fails if the hole comes back, and a short note in its `docs/`
    (what it was, how it was fixed, no secrets). Then hand off to
@@ -81,7 +82,8 @@ next to a control request that shows the difference.
    this run made, the temp folder, and any server you started.
 
 10. Report to the human, within the reply length the project asks for:
-    - each confirmed finding: level, what an attacker gets, proof command;
+    - each confirmed finding: level, and what an attacker gets (keep the
+      proof command ready for when they ask);
     - what you fixed, and the decisions left for the human, one at a time;
     - secrets to rotate (any found in history or bundles);
     - that package names and versions were sent to api.osv.dev;

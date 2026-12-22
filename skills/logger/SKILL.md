@@ -28,8 +28,9 @@ all.
    Ask the human before adding any package.
 
 3. Decide where logs go, as `references/where-to-log.md` says: handled
-   errors (once, where handled), the security events, one summary event
-   per request or job, slow outside calls. Nothing else.
+   errors (once, where handled), errors that would hide, the security
+   events, one summary event per request or job, AI model calls (model,
+   tokens, cost), slow outside calls. Nothing else.
 
 4. Write them as `references/how-to-log.md` says: a constant event name,
    values in fields, the right level, a request id, redaction in one
@@ -73,8 +74,8 @@ all.
 12. Hand off to feature-test to prove the change works as a whole.
 
 13. Report to the human, within the reply length the project asks for:
-    - what was added, removed and set up, and why each log earns its place;
-    - the test and the leak check that prove it, with what they printed;
+    - what the human can now see that they could not before;
+    - whether secrets stay out, proven or not;
     - what needs the human (an account, a paid service, a deployed setting);
     - anything not run, marked "not checked yet".
 

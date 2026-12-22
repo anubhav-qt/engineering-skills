@@ -49,10 +49,16 @@ could have shown it wrong did not, and the fix makes a failing test pass.
 
 6. Find the cause: keep asking "why" until the answer is something you
    can fix and that explains every symptom. Then search the code for
-   the same mistake elsewhere.
+   the same mistake elsewhere: fix it there too when it is the same small
+   fix, else list it.
 
 7. Write a test for it that fails now, for the right reason (the
    cause, not a typo or a missing import). Watch it fail.
+
+   When an AI answer is wrong and the project keeps a golden set, the
+   test is a new case in it, as the evals skill says. Read what the model
+   was really sent before you blame the model: a wrong input is an
+   ordinary bug.
 
 8. Fix the cause, not the symptom.
    - If the fix is local and small, fix it.
@@ -75,9 +81,9 @@ could have shown it wrong did not, and the fix makes a failing test pass.
 11. Hand off to feature-test to prove the change works as a whole.
 
 12. Report to the human, within the reply length the project asks for:
-    - the cause, and the evidence that proves it;
-    - the fix, and the test that fails without it;
-    - the same mistake found elsewhere, if any;
+    - the cause, in words the human would use;
+    - what works now;
+    - the same mistake left elsewhere, if any;
     - anything not run, marked "not checked yet".
 
 ## Gotchas
@@ -88,6 +94,8 @@ could have shown it wrong did not, and the fix makes a failing test pass.
   itself is wrong, and then say so.
 - Catching and swallowing the error, or adding a null check where the
   value should never be null, patches the symptom.
+- Two bugs at once look like one odd bug. When a fix explains only some
+  symptoms, keep going.
 - Evidence must be able to prove you wrong. A log that would print the
   same either way proves nothing.
 - Adding prints can change timing and hide a race. If the bug goes away
