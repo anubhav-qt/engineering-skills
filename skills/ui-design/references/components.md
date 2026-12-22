@@ -35,10 +35,10 @@ props for what changes (label, icon, tone, size).
 ## The common set, and what makes each good
 
 - **Button**: verb first ("Save changes", not "OK"); 40 to 48 px tall
-  on touch; primary, secondary, quiet, danger; icon optional on the
-  left; width from content, full width only in narrow forms.
+  on touch; primary, secondary, quiet, danger; a word or an icon,
+  not both; width from content, full width only in narrow forms.
 - **Text field**: one or two word label, always visible; no hint; error
-  below in danger color with an icon, 16 px text, 44 px tall, the right
+  below in words, in danger color; 16 px text, 44 px tall, the right
   `type`, `autocomplete` and `inputmode`. Accept every sensible format
   instead of explaining one.
 - **Select, combobox**: native `select` unless search or rich options
