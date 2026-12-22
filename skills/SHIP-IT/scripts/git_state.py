@@ -26,7 +26,8 @@ ATTRIBUTION_PATTERN = re.compile(
 )
 
 SHOWN_CHARS = 4
-DEBUG_MARKER = "DEBUG-TEMP"
+# In pieces, so this file does not find itself.
+DEBUG_MARKER = "DEBUG-" + "TEMP"
 BIG_FILE_BYTES = 5_000_000
 SAFE_ENV_NAMES = {".env.example", ".env.sample", ".env.template", ".env.dist"}
 KEY_FILE_ENDINGS = (".pem", ".key", ".p12", ".pfx")
@@ -37,6 +38,8 @@ PLACEHOLDER_WORDS = (
     "example", "changeme", "change_me", "your", "xxxx", "placeholder", "dummy",
     "redacted", "<", "${", "{{", "process.env", "os.environ", "getenv",
 )
+# "{name}" in a template or an f-string: the value comes from elsewhere.
+FILLED_IN_LATER = re.compile(r"^\{\w+\}$")
 
 # (kind, pattern). The whole match is the secret.
 KEY_RULES = [
@@ -142,6 +145,8 @@ def file_reason(path):
 
 
 def is_placeholder(value):
+    if FILLED_IN_LATER.match(value):
+        return True
     lowered = value.lower()
     for word in PLACEHOLDER_WORDS:
         if word in lowered:
@@ -297,7 +302,7 @@ def check_added_lines(repo, ref, flagged, report):
             report.fail(f"{path}: {reason} is part of this work")
             clean = False
     if clean:
-        report.ok("no secrets, key files or DEBUG-TEMP prints in the added lines")
+        report.ok(f"no secrets, key files or {DEBUG_MARKER} prints in the added lines")
 
 
 def run_checks(repo, given_base, fetch):
