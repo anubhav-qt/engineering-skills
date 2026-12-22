@@ -1,8 +1,8 @@
 # Building the design into the product
 
-Updated: 2026-12-07
+Updated: 2026-12-22
 
-Only when the human says the design is right. The goal is a built page
+Only when the human picked the design. The goal is a built page
 that matches the design picture at every size and theme, written the
 way the project already writes code.
 
@@ -32,6 +32,12 @@ way the project already writes code.
    design picture (`peep_screenshot`) and fix every difference you can
    see. Then run `scripts/check_drift.py` on the changed folder.
 
+## Nothing dropped
+
+List the parts of the picked mockup before you start, and tick each one
+when it is built and looked at. A part you cannot build, or changed, is
+named to the human with the reason. An easier version is a change: ask.
+
 ## peep's export
 
 In peep, the Code view (or `peep_export` over MCP) gives a starting
@@ -60,6 +66,7 @@ screens as-is into a codebase with its own patterns.
 
 - The built page matches the design pictures at each size and theme.
 - Every state works with mouse, touch and keyboard.
-- `check_drift.py` is clean or each hit is explained.
+- `check_drift.py` and `check_ui_words.py` are clean, or each hit is
+  explained.
 - The project's own checks pass (types, lint, tests).
 - Hand off to feature-test if it is installed.

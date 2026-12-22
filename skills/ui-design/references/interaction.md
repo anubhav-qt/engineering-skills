@@ -1,6 +1,6 @@
 # Interaction, forms and access
 
-Updated: 2026-12-07
+Updated: 2026-12-22
 
 Rules that make an interface work for everyone, with any input. Most
 are invisible when done right and painful when missed.
@@ -28,8 +28,8 @@ are invisible when done right and painful when missed.
 
 ## Forms
 
-- Labels above fields, visible always. Placeholders show an example
-  format, never the label.
+- Labels above fields, visible always, one or two words. No hints
+  under fields; no instructions in placeholders.
 - One column. Group related fields; mark optional fields, not
   required ones, when most are required.
 - The right input: `type="email"`, `inputmode="numeric"`,
@@ -39,14 +39,20 @@ are invisible when done right and painful when missed.
   field, in words that say how to fix it, and summarised at the top on
   submit. Keep what the user typed.
 - The submit button stays enabled; on click it shows loading and
-  blocks double submits. Disabled-until-valid buttons hide what is
-  wrong.
+  blocks double submits. With something missing, a click moves to that
+  field and shakes it.
 - Enter submits single-line forms; Ctrl/Cmd+Enter submits text areas.
 
 ## Feedback
 
 - Every action answers within 100 ms: a pressed state, a spinner, an
   optimistic update.
+- A failed request is tried again by the app, a few times, waiting
+  longer each time. Old content stays on the screen meanwhile. Never a
+  "Try again" button.
+- A spinner waits 150 to 300 ms before it shows, then stays at least
+  300 ms, so fast answers never flash.
+- What can be shared or reopened lives in the URL: tab, filter, page.
 - Prefer undo to confirmation dialogs. Confirm only what cannot be
   undone, and name the thing ("Delete 3 invoices?").
 - Status messages in a polite live region; errors that block in an
@@ -65,8 +71,8 @@ are invisible when done right and painful when missed.
 
 ## Content
 
-- Write like a helpful person: short, specific, active. Buttons say
-  what happens. Errors say what to do.
+- As few words as possible (`references/no-helper-text.md`). Buttons
+  say what happens, in one or two words. Errors say what to do.
 - Use the user's words, not the system's (no "null", "invalid
   payload", "Error 422").
 - Numbers, dates and currencies in the user's locale.

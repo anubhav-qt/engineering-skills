@@ -1,6 +1,6 @@
 # Critique
 
-Updated: 2026-12-07
+Updated: 2026-12-22
 
 Look at the pictures, not the code. Go through each list for every
 screen you changed, at phone and desktop width, in both themes. Write a
@@ -11,7 +11,24 @@ finding only for what you can point at in a picture.
 - [ ] It is obvious what this screen is for.
 - [ ] The eye lands on the most important thing first.
 - [ ] The primary action is the strongest thing that is clickable.
-- [ ] It looks like the direction sentence, and like the other screens.
+- [ ] It looks like the picked mockup, and like the other screens.
+- [ ] At a quarter of its size, the main thing still stands out.
+- [ ] One thing on it is worth remembering.
+
+## Words
+
+- [ ] No helper text, hint, subtitle or caption is left.
+- [ ] Empty states show only the control that fills them.
+- [ ] Every icon is clear without its hover name, and none sits next to
+      a word that says the same.
+- [ ] `scripts/check_ui_words.py` is clean, or each hit is explained.
+
+## Shape and feel
+
+- [ ] Every corner has the picked shape, avatars and focus rings too.
+- [ ] Inner corners sit inside outer ones evenly.
+- [ ] The motion fits the picked feel, and the page is whole with motion
+      turned off.
 
 ## Hierarchy and layout
 
@@ -34,8 +51,7 @@ finding only for what you can point at in a picture.
 - [ ] `scripts/contrast.py` passes on the tokens, both themes.
 - [ ] One accent, used for action and focus.
 - [ ] Color is never the only cue.
-- [ ] Dark theme is designed: lifted surfaces, no pure black, accents
-      adjusted.
+- [ ] Dark theme is designed: surfaces separate, accents adjusted.
 
 ## States and content
 
@@ -43,7 +59,9 @@ finding only for what you can point at in a picture.
       for every data view changed.
 - [ ] Every interactive part has hover, focus-visible, active and
       disabled.
-- [ ] Copy is specific, in sentence case, with real content.
+- [ ] Bad data was tried: very long names, missing pictures, 1000 rows,
+      a slow load, a failed load.
+- [ ] Copy is short and specific, in the case the product uses.
 
 ## Touch, keyboard, motion
 

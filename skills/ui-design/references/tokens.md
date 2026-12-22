@@ -1,6 +1,6 @@
 # Tokens
 
-Updated: 2026-12-07
+Updated: 2026-12-22
 
 Tokens are the named values every screen and component uses. Set them
 before screens: changing a token later changes everything at once, and
@@ -28,9 +28,10 @@ a screen needs them.
 Each role has a light and a dark value. Dark is its own design, not an
 inversion:
 
-- dark backgrounds are lifted (#121316 to #1d1c19), not black;
-  surfaces get lighter as they rise;
-- text is off-white (#ece6da), not #fff, to cut glare;
+- pick pure black or a lifted dark (#0a0a0b to #1d1c19) on purpose:
+  black for pictures, books and OLED screens, lifted for tools with many
+  layers. Surfaces get lighter as they rise;
+- long text on black is off-white (#ece6da), to cut glare;
 - accents get lighter and less saturated so they keep contrast without
   vibrating;
 - shadows mostly disappear; use lighter surfaces or borders for depth.
@@ -45,7 +46,7 @@ WCAG 2.2 AA, in both themes:
 - placeholder text is text: 4.5:1 if it says anything needed.
 
 ```bash
-python3 "<skill dir>/scripts/contrast.py" tokens.json
+python3 "<skill dir>/scripts/contrast.py" tokens.css
 ```
 
 reads a list of `{name, light, dark}` colors (peep's token format, or
@@ -79,8 +80,9 @@ add. It exits 1 if a pair fails.
 
 - Spacing on a 4 px grid: 4, 8, 12, 16, 24, 32, 48, 64, 96. Name them
   (`space-1` ...) and use only these.
-- Corners: three or four sizes (`sm` 6, `md` 10, `lg` 16, `full`).
-  Nested corners: inner radius = outer radius minus the padding.
+- Corners: three or four sizes, in the shape the human picked;
+  squircles unless they said otherwise. `references/shape.md` has the
+  values and the fallback.
 - Shadows: two or three, each with a light and dark value. Prefer one
   soft shadow plus a 1 px border over heavy shadows.
 - Motion: two or three durations (120, 200, 320 ms) and one ease-out

@@ -1,9 +1,15 @@
 # Motion
 
-Updated: 2026-12-07
+Updated: 2026-12-22
 
 Motion explains change: where something came from, what it became,
 that an action was received. If it explains nothing, leave it out.
+
+This page is about the UI itself, in every product. The big moments of a
+cinematic page follow `references/feel.md` on top of it.
+
+Before adding one, say its purpose in a word (from, became, received,
+busy, no) and how often people will see it. A hundred times a day: none.
 
 ## When to animate
 
@@ -38,6 +44,8 @@ that an action was received. If it explains nothing, leave it out.
   `left` or `box-shadow` on large areas.
 - Prefer CSS transitions for state changes: they reverse cleanly when
   interrupted. Keyframes restart from the beginning.
+- Name what changes: `transition: transform 160ms`, never
+  `transition: all`.
 - Never block input while something animates.
 - Stagger lists by 20 to 40 ms per item, capped (the 10th item should
   not wait half a second).
@@ -57,6 +65,11 @@ that an action was received. If it explains nothing, leave it out.
 
 Keep opacity fades if they help understanding; remove movement,
 parallax, zooms and auto-playing motion.
+
+## Meaning
+
+One motion, one meaning, across the product: breathing is busy, a shake
+says no, growing from a button belongs to that button.
 
 ## Tokens
 
