@@ -6,8 +6,10 @@ real either.
 
 ## Choosing bugs
 
-Plant bugs only in the code that changed. One bug per line at most. Pick
-mistakes a person could really make:
+Plant bugs only in code that changed and where a mistake would hurt:
+money, access, saved data, limits, parsing, tricky logic. Skip looks,
+wording, plain wiring and config. A handful of good ones beats one per
+line. Pick mistakes a person could really make:
 
 - Flip a condition: `<` to `<=`, `==` to `!=`, `and` to `or`.
 - Off by one: `+ 1` to `+ 2`, `range(n)` to `range(n - 1)`.
@@ -20,8 +22,8 @@ only once in that file. Include enough of the line to make it unique.
 
 ## The bugs file
 
-A JSON list. `file` is relative to `--root`. `why` is a short note shown
-in the report.
+A JSON list. `file` is relative to `--root`. `why` is a short note the
+script prints.
 
 ```json
 [

@@ -17,6 +17,12 @@ If there is no CI, use the project's own lint, type check, build and test
 commands. If a kind of check does not exist (no linter, no types), skip
 it and say so in the report. Do not add tools the project does not use.
 
+In a repo with several apps, run what CI runs on a pull request. When CI
+runs only what changed, do the same, plus everything that depends on it:
+`turbo run test --affected`, `nx affected -t test`,
+`pnpm --filter "...[origin/main]" test`. Do not type check apps this PR
+cannot touch.
+
 ## The checks file
 
 A JSON list, in the order to run:

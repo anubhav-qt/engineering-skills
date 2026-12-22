@@ -29,5 +29,5 @@ whole suite runs once per PR in full-test.
 
 ## In the report
 
-Name the command you ran and say it was the related set, so the reader
-knows the whole suite is still to come in full-test.
+Say the whole suite is still to come in full-test. Name the command only
+if asked.

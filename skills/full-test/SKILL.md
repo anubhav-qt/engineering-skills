@@ -1,6 +1,6 @@
 ---
 name: full-test
-description: Test the whole PR just before it is sent. In a throwaway copy merged onto the latest target branch, runs every check CI runs (clean install, lint, type check, production build, the full test suite), walks the few user journeys the PR could break, and self-reviews the whole diff. Fixes obvious failures itself and brings only real decisions to the human. Use right before opening or updating a pull request, or when the human asks to check the whole branch or PR.
+description: Test the whole PR just before it is sent. In a throwaway copy merged onto the latest target branch, runs every check CI runs (clean install, lint, type check, production build, the full test suite), walks the few user journeys the PR could break, and reviews the whole diff for real bugs, hidden failures, missing tests and broken project rules, proving each finding before it counts. Fixes obvious failures itself and brings only real decisions to the human. Use right before opening or updating a pull request, or when the human asks to check the whole branch or PR.
 ---
 
 # Full test
@@ -26,7 +26,9 @@ feature-test. It answers one question: is this PR safe to send?
    type check, production build, full test suite, then migrations if the
    PR changed any.
 
-3. Run every check in the `pr` copy:
+3. Run every check in the `pr` copy, in the background when it takes more
+   than a minute or two. Say what you are waiting for, and go on with
+   step 6 meanwhile:
 
    ```bash
    python3 "${CLAUDE_SKILL_DIR}/scripts/run_checks.py" \
@@ -43,9 +45,12 @@ feature-test. It answers one question: is this PR safe to send?
 
 5. If the PR changes what a user sees or does, walk the fewest journeys
    it could break, as `references/journeys.md` says. Otherwise skip this
-   and say why.
+   and say why. If it changes an AI feature that has a golden set, the
+   evals skill must say it is safe to merge.
 
-6. Self-review the whole diff, as `references/self-review.md` says:
+6. Review the whole diff: first the leftovers, as
+   `references/self-review.md` says, then the bugs, as
+   `references/review.md` says. Prove each finding before you believe it.
 
    ```bash
    python3 "${CLAUDE_SKILL_DIR}/scripts/scan_diff.py" \
@@ -61,11 +66,13 @@ feature-test. It answers one question: is this PR safe to send?
    ```
 
 9. Report to the human, within the reply length the project asks for:
-   - whether every check passed, with the commands;
+   - safe to send or not, and what stops it;
    - what you fixed yourself, in a few words;
+   - anything asked for that this PR leaves out;
    - uncommitted files setup listed, which must be committed before sending;
    - each decision the human must make, one at a time;
    - anything not run, marked "not checked yet".
+   Leave out test counts and command lists unless asked.
 
 ## Gotchas
 

@@ -3,7 +3,7 @@
 
 It reads every line the PR adds (committed, uncommitted and new files)
 and lists debug leftovers, conflict markers, focused or skipped tests,
-notes like TODO, possible secrets, and files that should not be
+errors caught and dropped, notes like TODO, possible secrets, and files that should not be
 committed. A finding is something to look at, not always a mistake.
 
 Exit codes: 0 nothing found, 1 something to look at, 2 could not start.
@@ -34,6 +34,15 @@ LINE_CHECKS = [
             r"|^\s*import i?pdb\b"
             r"|\bbinding\.pry\b"
             r"|\bdbg!\("
+        ),
+    ),
+    (
+        "swallowed error",
+        re.compile(
+            r"\bcatch\s*(\([^)]*\))?\s*\{\s*\}"
+            r"|\.catch\(\s*(\(\w*\)|\w+)\s*=>\s*(\{\s*\}|null|undefined)\s*\)"
+            r"|^\s*except\s*:"
+            r"|^\s*except\b[^:]*:\s*pass\b"
         ),
     ),
     ("note left in", re.compile(r"\b(TODO|FIXME|XXX|HACK)\b")),
