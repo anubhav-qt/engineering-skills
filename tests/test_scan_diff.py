@@ -155,6 +155,30 @@ class LineTest(ScanTest):
     def test_skipped_python_test(self):
         self.assert_one("@unittest.skip('later')\n", "feature.py:1  focused or skipped test", "feature.py")
 
+    def test_swallowed_errors(self):
+        for line in (
+            "try { save() } catch {}",
+            "} catch (error) { }",
+            "save().catch(() => {})",
+            "save().catch((e) => null)",
+            "    except:",
+            "    except ValueError: pass",
+        ):
+            findings = scan_diff.check_line("a", 1, line)
+            self.assertEqual([finding.kind for finding in findings], ["swallowed error"], line)
+
+    def test_handled_errors_are_fine(self):
+        for line in (
+            "} catch (error) {",
+            "} catch (error) { report(error) }",
+            "save().catch(report)",
+            "save().catch(() => showOffline())",
+            "    except ValueError:",
+            "    except ValueError: return None",
+            "    exceptional: pass",
+        ):
+            self.assertEqual(scan_diff.check_line("a", 1, line), [], line)
+
     def test_aws_key_is_masked(self):
         self.commit("config.js", f"const key = '{AWS_KEY}';\n")
         code, output = self.run_main()
