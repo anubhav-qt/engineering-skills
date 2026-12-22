@@ -1,6 +1,6 @@
 # Working in peep
 
-Updated: 2026-12-07
+Updated: 2026-12-22
 
 peep is a local design tool with an MCP server
 (`http://127.0.0.1:4100/mcp`). The human sketches on a whiteboard,

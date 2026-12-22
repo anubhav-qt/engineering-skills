@@ -1,129 +1,117 @@
 ---
 name: ui-design
-description: Design user interfaces for websites and apps that look made by a careful designer, not generated. Starts from who uses it and what they came to do, picks one clear visual direction (or reads one from a reference site or screenshot), sets tokens first (color in light and dark with checked contrast, a type scale, spacing, corners, shadows, motion), then builds screens and components with every state, looks at the result, critiques it against a checklist, and iterates one decision at a time. Ends by building the agreed design into the project's framework (Svelte, React, Vue, plain HTML) with the same tokens. Works on its own, or through the peep MCP server (peep_* tools) when it is connected. Use when the human asks for a UI, a screen, a page, a component, a design system, a restyle or a redesign, gives a site or screenshot to design like, or asks why a UI looks off.
+description: Design user interfaces for websites and apps that explain themselves and look made by a careful designer, not generated. Asks two things first, the corner shape (squircles by default) and the feel (cinematic like Awwwards sites, or calm and accessible like Google and Claude), shows real mockups to pick from, sets tokens, then builds every screen and state with no helper text anywhere. Looks at the result, critiques it, checks contrast, stray values and needless words with scripts, and builds the picked design in the project's framework. Works on its own, or through the peep MCP server (peep_* tools) when it is connected. Use when the human asks for a UI, a screen, a page, a component, a design system, a restyle or a redesign, gives a site or screenshot to design like, or asks why a UI looks off.
 ---
 
 # UI design
 
-Good interfaces come from decisions, not decoration: who it is for, what
-matters most on each screen, and one look applied without exceptions.
-This skill makes those decisions in order, shows its work, and never
-ships a screen it has not looked at.
+A good interface explains itself. If a screen needs a line of text to
+say how it works, the screen is wrong: change the screen.
 
 This skill's folder is `${CLAUDE_SKILL_DIR}`. The references write it
 as `<skill dir>`: use this same path there.
 
-## Where the design lives
-
-- **peep connected** (the `peep_*` tools are listed): design in peep.
-  The human sketches, picks and edits there; you read and write the same
-  document. Read `references/peep.md` first.
-- **No peep**: design straight in the project's code, in a throwaway
-  route or a story file, and look at it in the built-in browser.
-
-Either way the steps are the same.
-
 ## Steps
 
-1. Brief. Find out, from the request, AGENTS.md, the README or the code,
-   and ask only what is missing, one question at a time
-   (`references/brief.md`):
-   - who uses it, on what device, how often, and in what mood;
-   - the one job each screen exists for;
-   - the real content (names, numbers, lengths), never lorem ipsum;
-   - the framework and any design system already in the code;
-   - light, dark or both (default: both).
+1. Read before asking (`references/brief.md`): the request, AGENTS.md,
+   `docs/design.md`, the code, the screens that exist. Then settle what
+   kind of work this is:
+   - **refine**: the look stays. Match the nearest existing control and
+     skip to step 4;
+   - **new or redesign**: go on.
 
-2. Direction. One look, said in a sentence, before any pixel
-   (`references/direction.md`):
-   - a reference site or screenshot from the human is the direction for
-     this whole session: read it as `references/style-reference.md`
-     says, and make every new part match it;
-   - an existing design system in the code wins over taste: extend it;
-   - otherwise propose two or three distinct directions in one line
-     each, and let the human pick.
+2. Ask the two look questions, one at a time, as options to pick, only
+   when nothing above answers them:
+   - **Corners** (`references/shape.md`): squircles (default), sharp
+     rectangles and squares, barely rounded, or cut corners.
+   - **Feel** (`references/feel.md`): cinematic, with smooth transitions
+     like the sites on Awwwards, or calm and accessible, like Google,
+     Claude and Apple. Put the one that fits the product first.
 
-3. Tokens before screens (`references/tokens.md`):
-   - colors by role (bg, surface, text, muted, border, accent,
-     on-accent, danger, ...), each with a light and a dark value; never
-     pure #000 or #fff as a page background unless the direction asks;
-   - check every text pair:
+   Write both answers in the project's `docs/design.md`, so no later
+   session asks again. Ask any other missing fact the same way, and
+   never one the request already implies.
 
-     ```bash
-     python3 "${CLAUDE_SKILL_DIR}/scripts/contrast.py" tokens.json
-     ```
+3. Direction, shown as mockups, never as a list of words
+   (`references/direction.md`). Build two or three small working screens
+   with the real content, different in kind, and let the human pick by
+   looking. A site or screenshot from the human is the direction
+   already: read it as `references/style-reference.md` says.
 
-     Body text 4.5:1, large text and UI parts 3:1, in both themes. Fix
-     the token, not the screen.
-   - a type scale with a reason (`scripts/type_scale.py`), two families
-     at most, line heights per size;
-   - a 4 px spacing grid, three or four corner sizes, two or three
-     shadows, two or three durations with one easing.
-
-4. Structure. Content and hierarchy first, style second
-   (`references/layout-type.md`): what the eye hits first, second,
-   third; one primary action per screen; group by meaning with space
-   before lines and boxes. Rough it out in grey if the screen is new;
-   in peep, read the human's sketch first (`peep_get_sketch`).
-
-5. Build. Screens from components, components from tokens. Every
-   value comes from a token; a one-off value is a finding. For each
-   component, design every state in `references/components.md`:
-   default, hover, focus-visible, active, disabled, loading, empty,
-   error, long text, many items, one item. Follow
-   `references/interaction.md` for forms, focus, touch targets and
-   keyboard use, and `references/motion.md` for anything that moves.
-
-6. Look at it. Take a picture of every screen you changed
-   (`peep_screenshot`, or a browser screenshot) at the sizes that
-   matter (phone 390, tablet 834, desktop 1440) and in both themes.
-   Never describe a screen you have not looked at.
-
-7. Critique. Go through `references/critique.md` and
-   `references/anti-patterns.md` against the pictures. Fix what fails,
-   look again. Say what you fixed; say what is left and why.
-
-8. Show the human, one decision at a time: the screen, what you chose
-   and the one question that most changes the result (in peep,
-   `peep_ask` with two or three picks). Apply the answer, look again.
-
-9. Build it into the product, only when the human says the design is
-   right (`references/handoff.md`):
-   - tokens become the project's CSS variables or theme file first;
-   - components next, in the project's framework and conventions, with
-     the same names as the design;
-   - then the screens, from those components;
-   - look at the built page next to the design picture, at the same
-     sizes and themes, and fix any difference before calling it done.
+4. Tokens before screens (`references/tokens.md`): colors by role, type,
+   space, corners, depth, motion. Check every color pair:
 
    ```bash
-   python3 "${CLAUDE_SKILL_DIR}/scripts/check_drift.py" src/ --tokens tokens.css
+   python3 "${CLAUDE_SKILL_DIR}/scripts/contrast.py" tokens.css
    ```
 
-   lists hard-coded colors, sizes and font stacks the tokens do not
-   name. Each one is a token you forgot, or a value to replace.
+   `scripts/type_scale.py` prints a type scale from a ratio.
 
-10. Hand off to the feature-test skill on what you built, if it is
-    installed: browser edge cases, keyboard, both themes.
+5. Structure (`references/layout-type.md`): what the eye hits first,
+   second, third; one primary action per screen; space before lines,
+   lines before boxes.
+
+6. Build from the tokens, every state included
+   (`references/components.md`, `references/interaction.md`,
+   `references/motion.md`). No helper text anywhere
+   (`references/no-helper-text.md`): icons, shape, place and motion do
+   the explaining. A name shows on hover, two or three words at most.
+
+7. Look at it. Take a picture of every screen you changed at phone 390,
+   tablet 834 and desktop 1440, in every theme it has. Then try to break
+   it with bad data: a 60-letter name, a missing picture, 0, 1 and 1000
+   items, a slow and a failed load.
+
+8. Critique the pictures with `references/critique.md` and
+   `references/anti-patterns.md`, then run both checks:
+
+   ```bash
+   python3 "${CLAUDE_SKILL_DIR}/scripts/check_ui_words.py" <changed files>
+   python3 "${CLAUDE_SKILL_DIR}/scripts/check_drift.py" <changed files> --tokens <tokens file>
+   ```
+
+   The first lists helper text, long labels, retry buttons and icon
+   buttons with no name. The second lists colors and sizes that are not
+   tokens. Fix, look again.
+
+9. Show the human the picture and the one choice that changes it most.
+   In a refine, show it built. Never undo an edit they made by hand.
+
+10. Build the picked design into the product (`references/handoff.md`).
+    Build every part of it. A part you cannot build is named to the
+    human, never dropped quietly. Compare the built page with the picked
+    mockup, side by side.
+
+11. Keep the taste. Write each correction the human makes in
+    `docs/design.md` as a rule with its reason. A rule code can check
+    becomes a test: a test is never forgotten.
+
+12. Hand off to the feature-test skill, if it is installed.
+
+## peep
+
+When the `peep_*` tools are listed, design in peep: the human sketches,
+picks and edits there. Read `references/peep.md` first. The steps stay
+the same.
 
 ## Rules that hold every time
 
-- Real content. Long names, empty lists, errors and 0 / 1 / 1000 items
-  are part of the design, not an afterthought.
-- One accent, used for what to do next. Color never carries meaning
-  alone.
-- Everything from tokens. A new value means a new token, said out loud.
-- Both themes, every time, checked by picture, not by assumption.
-- Touch targets 44 px (24 px minimum on dense desktop UI), visible
-  focus on everything that takes a key.
-- Motion is short (under 300 ms for UI), eases out, never blocks input
-  and stops under `prefers-reduced-motion`.
-- Ask before changing the brand, the direction or the human's own
-  edits. Never undo an edit the human made by hand without asking.
-- No fake proof: no invented testimonials, logos, numbers or reviews in
-  a design meant to ship. Placeholders say they are placeholders.
+- What the human asked for wins over every rule here, and what the
+  project already does wins over taste.
+- No helper text, hints, subtitles, captions under buttons, or text in
+  empty states. Errors are the exception: they say what happened, in a
+  few words, next to where it happened.
+- No icon next to a word that already says it. An icon takes a word's
+  place, or it goes.
+- The app tries again by itself. No "Try again" button.
+- Same meaning, same look, everywhere.
+- Real content, never lorem ipsum. No made-up quotes, logos or numbers.
+- Whatever the feel: contrast passes, the keyboard works, every icon
+  button has an `aria-label`, and motion stops under
+  `prefers-reduced-motion`.
+- Ask before adding a font, icon set or animation library.
 
 ## Reply
 
-Short: what changed, the pictures (or where they are), the open
-decision. The reasoning lives in the design notes, not the chat.
+Within the length the project asks for: the picture, what changed, the
+one open choice. Reasons go in `docs/design.md`.

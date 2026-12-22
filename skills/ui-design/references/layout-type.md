@@ -1,6 +1,6 @@
 # Layout, hierarchy and type
 
-Updated: 2026-12-07
+Updated: 2026-12-22
 
 ## Hierarchy first
 
@@ -46,8 +46,9 @@ is a budget: if everything is bold, nothing is.
 
 ## Type in use
 
-- Sentence case for headings, buttons and labels. Title Case reads as
-  shouting in UI; ALL CAPS only for tiny labels with open tracking.
+- One case for headings, buttons and labels: the one the product
+  already uses, or sentence case when new. No ALL CAPS lines above
+  headings.
 - Avoid widows in headings (`text-wrap: balance`) and orphans in
   paragraphs (`text-wrap: pretty`).
 - Truncate with an ellipsis only where the full text is reachable
@@ -61,7 +62,10 @@ is a budget: if everything is bold, nothing is.
 ## Images and icons
 
 - One icon set, one stroke width, one size grid (16, 20, 24).
-- Icons beside text say the same as the text; icons alone need an
-  accessible name and, for anything unclear, a tooltip.
+- An icon or a word, never both for the same thing. An icon earns its
+  place on a control everyone knows by its picture (close, search, play)
+  or where a word does not fit. Names, menus, cards, headings and
+  diagram boxes are words alone.
+- An icon alone has an accessible name and shows that name on hover.
 - Images have a fixed aspect ratio box so layout does not jump, and a
   designed empty or loading state.

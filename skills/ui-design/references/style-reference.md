@@ -1,6 +1,6 @@
 # Designing like a reference
 
-Updated: 2026-12-07
+Updated: 2026-12-22
 
 The human gives a site URL or a screenshot and says "like this". The
 reference becomes the style guide for the whole session: every new
