@@ -1,6 +1,6 @@
 ---
 name: kickoff
-description: Plan a new or existing project with the human before any code is written. Asks one quiz-style decision at a time, then lays out AGENTS.md, CLAUDE.md, docs/plan.md, docs/todo.md, docs/adr/ and .claude/skills/. Run only when the human calls it.
+description: Plan a new or existing project with the human before any code is written. Asks one quiz-style decision at a time, then lays out AGENTS.md, CLAUDE.md, docs/plan.md, docs/todo.md, docs/adr/ and .claude/skills/, plus docs/design.md and evals/ when the project needs them. Run only when the human calls it.
 disable-model-invocation: true
 ---
 
@@ -29,13 +29,14 @@ you bring each one with a recommendation, one at a time.
      --summary "<one line>" \
      --reply-cap "<the reply length answer>" \
      [--components-dir <folder>] \
-     [--agents]
+     [--agents] [--evals]
    ```
 
-   Pass `--components-dir` only when there is a UI, and `--agents` only
-   when the project builds its own agents. Read its report: each line
-   says created, updated, kept or skipped. If the project already had
-   rules of its own, follow `references/merge-rules.md` before going on.
+   Pass `--components-dir` only when there is a UI, `--agents` only when
+   the project builds its own agents, and `--evals` only on a yes to the
+   golden set. Read its report: each line says created, updated, kept or
+   skipped. If the project already had rules of its own, follow
+   `references/merge-rules.md` before going on.
 
 5. Write the plan:
    - `docs/plan.md` from `assets/plan-template.md`, filled with what was
@@ -44,6 +45,9 @@ you bring each one with a recommendation, one at a time.
      `docs/adr/template.md`, numbered from 0001.
    - The first tasks in `docs/todo.md` as `- [ ]` lines, in build order.
    - Known build, test and run commands under "Commands" in AGENTS.md.
+   - `docs/design.md`, when there is a UI: the corners, the feel, and any
+     look the human named, one line each.
+   - With a golden set: its first cases as a task, before the AI feature.
 
 6. Stop. Tell the human, within the reply length they picked, what was
    made and what the first task is. Write no code and make no commit

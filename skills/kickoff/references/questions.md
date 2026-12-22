@@ -23,7 +23,10 @@
    that bar.
 4. Does it have a UI? If yes, where do components live? Offer
    `components` for a new project, or the folder the code already uses.
-5. Will it build its own AI agents? Yes or no.
+5. Does it use AI? Offer: no; yes, it calls a model; yes, it runs its
+   own agents. On a yes, ask next whether each AI change must pass a
+   golden set (real inputs with known right answers). Recommend yes when
+   other people will use it, no for a small personal app.
 6. How long may replies be? Offer exactly these, with the first as the
    pick:
    - "5 lines at most." (Recommended)
@@ -45,6 +48,10 @@ needs that is not obvious. Look for these kinds:
 - Where data lives, and its shape.
 - Sign-in and who may see what.
 - Where it runs and how it ships.
+- The look, when there is a UI. Two questions, one at a time: corners
+  (squircles, sharp, barely rounded, cut), then feel (cinematic with
+  smooth transitions, or calm and accessible). Colors and layout are
+  picked later by looking at mockups, never from words.
 - Outside services it calls, and what happens when one is down.
 - How it is tested end to end, and how it is profiled.
 
