@@ -1,0 +1,12 @@
+[
+  {
+    "id": "replace-me",
+    "tags": ["easy"],
+    "why": "what this case guards",
+    "input": {"text": "a real input"},
+    "expected": "the right answer, in words",
+    "graders": [
+      {"type": "equals", "path": "label", "value": "refund"}
+    ]
+  }
+]

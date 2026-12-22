@@ -1,0 +1,7 @@
+{
+  "command": "python3 evals/answer.py",
+  "judge": null,
+  "runs": 3,
+  "timeout": 120,
+  "paid": true
+}

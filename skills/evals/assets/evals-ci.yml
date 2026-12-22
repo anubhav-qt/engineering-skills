@@ -1,0 +1,36 @@
+# Runs the golden set on pull requests that touch AI code, and blocks the
+# merge when a case that passed on the main branch now fails.
+# Fill in: the paths, the install step, the key's name and the cost cap.
+name: evals
+
+on:
+  pull_request:
+    paths:
+      - "evals/**"
+      - "src/ai/**"
+
+permissions:
+  contents: read
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - run: npm ci
+      - name: Run every case
+        env:
+          MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
+        run: python3 evals/scripts/run_evals.py evals --max-cost 5 --out new.json
+      - name: Compare with the main branch
+        run: |
+          git show "origin/${{ github.base_ref }}:evals/baseline.json" > base.json
+          python3 evals/scripts/compare_evals.py base.json new.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: eval-results
+          path: new.json
