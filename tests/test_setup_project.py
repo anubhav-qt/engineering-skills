@@ -126,8 +126,18 @@ class NewProjectTest(TempFolderTest):
         run_setup(base_args(self.project, "--agents"))
         self.assertIn("### Building agents", self.read("AGENTS.md"))
 
+    def test_adds_golden_set_rules_and_folder(self):
+        run_setup(base_args(self.project, "--evals"))
+        self.assertIn("### AI features", self.read("AGENTS.md"))
+        self.assertTrue((self.project / "evals/cases/.gitkeep").is_file())
+
+    def test_leaves_out_evals_by_default(self):
+        run_setup(base_args(self.project))
+        self.assertNotIn("### AI features", self.read("AGENTS.md"))
+        self.assertFalse((self.project / "evals").exists())
+
     def test_running_twice_changes_nothing(self):
-        argv = base_args(self.project, "--components-dir", "components", "--agents")
+        argv = base_args(self.project, "--components-dir", "components", "--agents", "--evals")
         run_setup(argv)
         before = snapshot(self.project)
         report = run_setup(argv)

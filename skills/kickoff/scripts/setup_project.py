@@ -105,6 +105,8 @@ def build_rules(args):
         parts.append(read_asset("rules/ui.md"))
     if args.agents:
         parts.append(read_asset("rules/agents.md"))
+    if args.evals:
+        parts.append(read_asset("rules/evals.md"))
     return render("".join(parts), values)
 
 
@@ -239,6 +241,11 @@ def parse_args(argv):
         action="store_true",
         help="the project builds its own AI agents",
     )
+    parser.add_argument(
+        "--evals",
+        action="store_true",
+        help="AI features must pass a golden set of cases",
+    )
     args = parser.parse_args(argv)
 
     args.name = clean_one_line(parser, "--name", args.name)
@@ -267,6 +274,8 @@ def main(argv):
     ensure_folder(target, ".claude/skills", report)
     if args.components_dir:
         ensure_folder(target, args.components_dir, report)
+    if args.evals:
+        ensure_folder(target, "evals/cases", report)
 
     print(report.text())
     if rules_to_merge is not None:
