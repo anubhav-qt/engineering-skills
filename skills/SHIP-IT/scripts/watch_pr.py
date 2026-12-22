@@ -220,11 +220,12 @@ def watch(args):
     me = plain_name(run(["gh", "api", "user", "--jq", ".login"], repo).strip())
     trusted_names = {plain_name(name) for name in args.trust}
     end = time.monotonic() + args.days * 24 * 3600
+    wanted = args.pr
     is_first_look = True
     failed_looks = 0
     while True:
         try:
-            pull_request = look(repo, args.pr)
+            pull_request = look(repo, wanted)
             failed_looks = 0
         except WatchError:
             # The network drops now and then; give up only when it stays down.
@@ -233,6 +234,8 @@ def watch(args):
                 raise
             time.sleep(args.every)
             continue
+        # Stay on this one, even when the human switches branches meanwhile.
+        wanted = pull_request["url"]
         path = memory_file(repo, pull_request["number"])
         told = load_told(path) | set(args.wrote)
         code, lines = judge(pull_request, me, trusted_names, told, is_first_look)
