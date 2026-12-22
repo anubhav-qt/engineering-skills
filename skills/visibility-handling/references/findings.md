@@ -44,11 +44,15 @@ Fix yourself, then rerun the same check:
 - OG and X tags;
 - a `div` button turned into a `<button>`.
 
+Fix with what people do not see: an `aria-label`, `alt`, the head,
+structured data. Never add helper text, a caption or a keyword line to the
+screen to please a checker or a search engine.
+
 Ask the human first:
 - rendering mode changes (client-only to server or static rendering);
 - URL moves and redirects;
 - brand colors for contrast;
-- rewriting content;
+- rewriting content, or adding any new words to the screen;
 - AI crawler rules in robots.txt;
 - anything across many files.
 
