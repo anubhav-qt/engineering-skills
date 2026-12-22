@@ -254,6 +254,11 @@ class WatchTest(unittest.TestCase):
         self.watch("--pr", "7")
         self.assertEqual(self.asked[:4], ["gh", "pr", "view", "7"])
 
+    def test_it_stays_on_its_pull_request_when_the_branch_changes(self):
+        self.looks = [pull(mergeable="UNKNOWN"), pull()]
+        self.watch()
+        self.assertEqual(self.asked[:4], ["gh", "pr", "view", LINK])
+
     def test_missing_folder(self):
         self.assertEqual(run_main(watch_pr, ["--repo", "/no/such/folder"])[0], 2)
 
